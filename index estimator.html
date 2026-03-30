@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diesel Pro Estimator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+    </svg>
+  </div>
+  <div class="header-text">
+    <h1>Diesel Pro Estimator</h1>
+    <p>MOBILE MECHANIC · LIGHT PICKUP &amp; DIESEL</p>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('markup', this)">Markup 101</button>
+  <button class="tab" onclick="switchTab('estimate', this)">Estimate</button>
+  <button class="tab" onclick="switchTab('pricing', this)">Price Guide</button>
+  <button class="tab" onclick="switchTab('settings', this)">Settings</button>
+</div>
+
+<!-- ========== MARKUP 101 ========== -->
+<div id="tab-markup" class="panel active">
+
+  <div class="markup-explainer">
+    <h3>Markup vs. Margin &mdash; Know the Difference</h3>
+    <div class="formula-grid">
+      <div class="formula-card">
+        <div class="label">MARKUP %</div>
+        <div class="formula">Price = Cost &times; (1 + Markup%)</div>
+        <div class="example">Cost $50 + 50% markup = <strong style="color:var(--accent)">$75</strong><br>Your profit: $25</div>
+      </div>
+      <div class="formula-card">
+        <div class="label">MARGIN % (Profit Margin)</div>
+        <div class="formula">Margin = Profit &divide; Sale Price</div>
+        <div class="example">$25 profit &divide; $75 price = <strong style="color:var(--green)">33.3% margin</strong></div>
+      </div>
+      <div class="formula-card">
+        <div class="label">FINDING YOUR COST</div>
+        <div class="formula">Cost = Price &divide; (1 + Markup%)</div>
+        <div class="example">If you charge $100 at 40% markup, your max cost is $71.43</div>
+      </div>
+      <div class="formula-card">
+        <div class="label">THE GOLDEN RULE</div>
+        <div class="formula">50% markup &ne; 50% margin</div>
+        <div class="example">50% markup = only <strong style="color:var(--yellow)">33% margin</strong>. Always know which one you mean!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quick-calc">
+    <h3>Quick Price Calculator</h3>
+    <div class="input-row">
+      <div class="input-group">
+        <label>YOUR COST ($)</label>
+        <input type="number" id="qcCost" value="50" oninput="calcQuick()">
+      </div>
+      <div class="input-group">
+        <label>MARKUP % &mdash; <span id="markupLabel" style="color:var(--accent)">50%</span></label>
+        <input type="range" class="markup-slider" id="qcMarkup" min="10" max="150" value="50" oninput="calcQuick()">
+      </div>
+    </div>
+    <div class="result-bar">
+      <div>
+        <div class="stat-label">SELL PRICE</div>
+        <div class="stat-val color-accent" id="qcPrice">$75.00</div>
+      </div>
+      <div>
+        <div class="stat-label">PROFIT $</div>
+        <div class="stat-val color-green" id="qcProfit">$25.00</div>
+      </div>
+      <div>
+        <div class="stat-label">MARGIN %</div>
+        <div class="stat-val color-yellow" id="qcMargin">33.3%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="markup-table-wrap">
+    <h3>Markup Reference Table &mdash; $50 Part Cost</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Markup %</th>
+          <th>Sell Price</th>
+          <th>Your Profit</th>
+          <th>Margin %</th>
+          <th>Rating</th>
+        </tr>
+      </thead>
+      <tbody id="markupTableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="tip-box">
+    <strong>Pro Tips for Mobile Diesel Mechanics:</strong><br>
+    &bull; <strong>Parts:</strong> Aim for 40&ndash;60% markup minimum. You're also charging for sourcing, driving to pick up, and carrying warranty risk.<br>
+    &bull; <strong>Labor:</strong> Price your labor separately &mdash; $95&ndash;$140/hr is typical for mobile diesel light truck work depending on your market.<br>
+    &bull; <strong>Accessories (lift kits, tow gear, lighting):</strong> 50&ndash;100%+ markup is common &mdash; customers expect higher prices on accessories.<br>
+    &bull; <strong>Your "break even" markup is NOT zero</strong> &mdash; factor in fuel, tools, insurance, and your time driving.
+  </div>
+</div>
+
+<!-- ========== ESTIMATE BUILDER ========== -->
+<div id="tab-estimate" class="panel">
+  <div class="section-card">
+    <h3>Customer &amp; Vehicle</h3>
+    <div class="customer-grid">
+      <div class="input-group"><label>CUSTOMER NAME</label><input type="text" id="custName" placeholder="John Smith"></div>
+      <div class="input-group"><label>PHONE</label><input type="text" id="custPhone" placeholder="(555) 000-0000"></div>
+      <div class="input-group"><label>YEAR / MAKE / MODEL</label><input type="text" id="custVehicle" placeholder="2019 Ford F-250 6.7L"></div>
+      <div class="input-group"><label>MILEAGE</label><input type="text" id="custMiles" placeholder="87,500"></div>
+      <div class="input-group full-width"><label>SERVICE REQUESTED</label><input type="text" id="custService" placeholder="e.g. Diesel oil change + fuel filter + DEF flush"></div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h3>Parts &amp; Materials</h3>
+    <div class="line-item-header">
+      <span>Description / Part</span>
+      <span>Cost $</span>
+      <span>Markup %</span>
+      <span>Qty</span>
+      <span>Total</span>
+      <span></span>
+    </div>
+    <div id="partsContainer"></div>
+    <button class="btn-add" onclick="addPart()">+ Add Part / Material</button>
+  </div>
+
+  <div class="section-card">
+    <h3>Labor</h3>
+    <div class="line-item-header">
+      <span>Labor Description</span>
+      <span>Rate $/hr</span>
+      <span>Hours</span>
+      <span></span>
+      <span>Total</span>
+      <span></span>
+    </div>
+    <div id="laborContainer"></div>
+    <button class="btn-add" onclick="addLabor()">+ Add Labor Line</button>
+  </div>
+
+  <div class="totals-box">
+    <div class="totals-row">
+      <span class="totals-label">Parts Subtotal</span>
+      <span class="totals-val" id="totParts">$0.00</span>
+    </div>
+    <div class="totals-row">
+      <span class="totals-label">Parts Cost (your cost)</span>
+      <span class="totals-val" id="totPartsCost" style="color:var(--muted)">$0.00</span>
+    </div>
+    <div class="totals-row">
+      <span class="totals-label">Parts Profit</span>
+      <span class="totals-val color-green" id="totPartsProfit">$0.00</span>
+    </div>
+    <div class="totals-row" style="margin-top:8px">
+      <span class="totals-label">Labor Total</span>
+      <span class="totals-val" id="totLabor">$0.00</span>
+    </div>
+    <div class="totals-row">
+      <span class="totals-label">
+        Tax Rate:
+        <input type="number" id="taxRate" value="0" min="0" max="20" step="0.25"
+          style="width:55px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:4px 6px;border-radius:5px;font-family:var(--mono);font-size:12px;outline:none;margin-left:6px;">
+        %
+      </span>
+      <span class="totals-val" id="totTax">$0.00</span>
+    </div>
+    <div class="totals-row grand">
+      <span>TOTAL</span>
+      <span id="totGrand">$0.00</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+      <span style="font-size:12px;color:var(--muted)">Overall Profit Margin</span>
+      <span id="overallMarginBadge" class="profit-badge profit-ok">&mdash;</span>
+    </div>
+  </div>
+
+  <button class="btn-primary" onclick="printEstimate()">
+    <svg style="vertical-align:middle;margin-right:8px" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 6 2 18 2 18 9"/>
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+      <rect x="6" y="14" width="12" height="8"/>
+    </svg>
+    PRINT / SAVE ESTIMATE
+  </button>
+</div>
+
+<!-- ========== PRICING GUIDE ========== -->
+<div id="tab-pricing" class="panel">
+  <div class="section-card" style="padding-bottom:0">
+    <h3>Common Services &mdash; Mobile Diesel &amp; Light Truck</h3>
+    <p style="font-size:11px;color:var(--muted);margin-bottom:12px">Suggested retail prices. Adjust for your market. Does not include parts.</p>
+
+    <div class="category-label">OIL &amp; FLUIDS</div>
+    <div class="service-grid">
+      <div class="service-item"><div><div class="sname">Diesel Oil Change (6.7L Powerstroke / Duramax / Cummins)</div><div class="sdesc">Up to 10 qts + filter, at customer location</div></div><div class="sprice">$180&ndash;$260<span>+ parts at markup</span></div></div>
+      <div class="service-item"><div><div class="sname">Fuel Filter (Primary + Secondary)</div><div class="sdesc">F-250/350, 2500/3500, Ram HD</div></div><div class="sprice">$80&ndash;$130<span>labor + filters at markup</span></div></div>
+      <div class="service-item"><div><div class="sname">DEF System Service / Flush</div><div class="sdesc">Drain, inspect, refill</div></div><div class="sprice">$60&ndash;$100<span>labor</span></div></div>
+      <div class="service-item"><div><div class="sname">Coolant Flush</div><div class="sdesc">Drain, flush, refill to spec</div></div><div class="sprice">$90&ndash;$140<span>labor + coolant at markup</span></div></div>
+    </div>
+
+    <div class="category-label">ELECTRICAL &amp; STARTING</div>
+    <div class="service-grid">
+      <div class="service-item"><div><div class="sname">Battery Replacement (Dual Battery)</div><div class="sdesc">Diesel trucks often have 2 batteries</div></div><div class="sprice">$60&ndash;$90<span>labor + batteries 50&ndash;60% markup</span></div></div>
+      <div class="service-item"><div><div class="sname">Glow Plug Replacement</div><div class="sdesc">Per plug or full set</div></div><div class="sprice">$20&ndash;$30/plug<span>labor + plugs at markup</span></div></div>
+      <div class="service-item"><div><div class="sname">Alternator / Starter</div><div class="sdesc">Diagnosis + replacement</div></div><div class="sprice">$150&ndash;$250<span>labor + part 40&ndash;55% markup</span></div></div>
+    </div>
+
+    <div class="category-label">BRAKE &amp; SUSPENSION</div>
+    <div class="service-grid">
+      <div class="service-item"><div><div class="sname">Brake Pads + Rotors (Axle)</div><div class="sdesc">Heavy-duty truck spec</div></div><div class="sprice">$120&ndash;$180/axle<span>labor + parts 45% markup</span></div></div>
+      <div class="service-item"><div><div class="sname">Shock / Strut Replacement</div><div class="sdesc">Per corner</div></div><div class="sprice">$80&ndash;$120/corner<span>labor + parts at markup</span></div></div>
+      <div class="service-item"><div><div class="sname">Ball Joint / Tie Rod</div><div class="sdesc">Alignment recommended after</div></div><div class="sprice">$120&ndash;$200/side<span>labor + parts at markup</span></div></div>
+    </div>
+
+    <div class="category-label">ACCESSORIES &amp; UPGRADES</div>
+    <div class="service-grid">
+      <div class="service-item"><div><div class="sname">Leveling Kit Install</div><div class="sdesc">2" front spacer kit</div></div><div class="sprice">$120&ndash;$200<span>labor + kit 60&ndash;80% markup</span></div></div>
+      <div class="service-item"><div><div class="sname">Lift Kit (2&ndash;4" suspension)</div><div class="sdesc">Includes alignment recommendation</div></div><div class="sprice">$400&ndash;$700<span>labor + kit 50&ndash;70% markup</span></div></div>
+      <div class="service-item"><div><div class="sname">Tonneau Cover Install</div><div class="sdesc">Soft or hard roll-up</div></div><div class="sprice">$80&ndash;$120<span>labor + cover 50&ndash;60% markup</span></div></div>
+      <div class="service-item"><div><div class="sname">LED Light Bar / Pod Lights</div><div class="sdesc">Mount, wire, switch install</div></div><div class="sprice">$100&ndash;$180<span>labor + lights 60&ndash;100% markup</span></div></div>
+      <div class="service-item"><div><div class="sname">Tow Package / Hitch Install</div><div class="sdesc">Receiver hitch + wiring harness</div></div><div class="sprice">$120&ndash;$180<span>labor + parts 50&ndash;65% markup</span></div></div>
+      <div class="service-item"><div><div class="sname">Running Boards / Nerf Bars</div><div class="sdesc">Bolt-on install</div></div><div class="sprice">$80&ndash;$130<span>labor + bars 50&ndash;65% markup</span></div></div>
+    </div>
+
+    <div class="tip-box" style="margin:16px 0">
+      <strong>Mobile Premium:</strong> Add a <strong>mobile service fee of $35&ndash;$75</strong> per visit (or build it into your rates). You're saving customers time and towing costs &mdash; that's real value. Never apologize for it.
+    </div>
+  </div>
+</div>
+
+<!-- ========== SETTINGS ========== -->
+<div id="tab-settings" class="panel">
+  <div class="section-card">
+    <h3>Your Default Rates</h3>
+    <div class="settings-row">
+      <div><label>Labor Rate ($/hr)</label><div class="sdesc">Your standard hourly charge</div></div>
+      <input type="number" id="defaultRate" value="115" onchange="saveSettings()">
+    </div>
+    <div class="settings-row">
+      <div><label>Default Parts Markup %</label><div class="sdesc">Applied to new part lines</div></div>
+      <input type="number" id="defaultMarkup" value="50" onchange="saveSettings()">
+    </div>
+    <div class="settings-row">
+      <div><label>Mobile Service Fee ($)</label><div class="sdesc">Flat fee added to estimates</div></div>
+      <input type="number" id="mobileFee" value="50" onchange="saveSettings()">
+    </div>
+    <div class="settings-row">
+      <div><label>Business Name</label><div class="sdesc">Shows on printed estimates</div></div>
+      <input type="text" id="bizName" value="Your Mobile Mechanic" style="width:180px" onchange="saveSettings()">
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>Markup Strategy for Mobile Diesel Work:</strong><br><br>
+    <strong>Parts under $30 cost</strong> &rarr; Use 60&ndash;80% markup. Small parts are hard to track and easy to lose money on.<br><br>
+    <strong>Parts $30&ndash;$150 cost</strong> &rarr; 50&ndash;60% markup is standard and defensible.<br><br>
+    <strong>Parts over $150 cost</strong> &rarr; 40&ndash;50% is fine &mdash; the dollar profit is still solid.<br><br>
+    <strong>Accessories (non-maintenance)</strong> &rarr; 60&ndash;100% markup. Customers researched these and still chose you.<br><br>
+    <strong>Your target:</strong> After all expenses, aim for <strong>30&ndash;40% net profit margin</strong> on each job. Track cost vs. revenue every week.
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
